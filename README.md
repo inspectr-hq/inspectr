@@ -64,6 +64,30 @@ curl http://localhost:8080/
 
 Review the [Quick Start guide](https://inspectr.dev/docs/getting-started/quick-start/) for more info.
 
+### Use Inspectr with AI agents
+
+Inspectr's built-in MCP server gives agents access to captured API requests, webhook deliveries, and MCP tool calls. Ask your agent to compare response times, inspect webhook payloads, or review the tool calls in a captured session.
+
+With Inspectr running locally, connect your coding agent to its MCP server.
+
+#### Codex
+
+```bash
+codex mcp add inspectr --url http://localhost:4004/mcp
+```
+
+Verify the connection with `codex mcp list`.
+
+#### Claude Code
+
+```bash
+claude mcp add --transport http inspectr http://localhost:4004/mcp
+```
+
+Run `claude mcp list` in your terminal, or `/mcp` inside Claude Code, to verify the connection.
+
+See the [Inspectr MCP Server guide](https://inspectr.dev/docs/features/inspectr-mcp-server/) for setup with other clients and example prompts.
+
 ## 🎯 Use Cases
 
 Inspectr is versatile enough to support your development and debugging workflows:
