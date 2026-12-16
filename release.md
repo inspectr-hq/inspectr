@@ -25,3 +25,13 @@ Releasing Inspectr means bumping the npm package version and publishing the pack
    ```bash
    npm view @inspectr/inspectr version
    ```
+
+5. Publish the Docker image from GitHub Actions. The matching GitHub Release must already contain the Linux `amd64` and `arm64` binary archives, because the Docker build downloads them.
+
+   - Open **Actions** in the GitHub repository and select **Publish Inspectr Docker image**.
+   - Choose **Run workflow** and use the commit containing the version bump.
+   - Set `tag` to the version without a `v` prefix, for example `2.0.0`.
+   - For a stable release, enable `latest` to publish both `:2.0.0` and `:latest`.
+   - Run the workflow and confirm it succeeds.
+
+   The workflow publishes to `ghcr.io/inspectr-hq/inspectr`.
